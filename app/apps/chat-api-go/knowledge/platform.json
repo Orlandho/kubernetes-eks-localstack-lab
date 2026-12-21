@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "platform": "KubeAtlas Ops Card Platform",
+  "persona": "Sora Navarro — Principal Cloud-Native Architect (Fictional Demo Identity)",
+  "domain": "kubeatlas.example",
+  "updatedAt": "2026-12-21",
+  "entries": [
+    {
+      "id": "overview",
+      "topic": "architecture",
+      "title": "KubeAtlas Monorepo Overview",
+      "tags": ["overview", "architecture", "monorepo", "kubeatlas", "platform", "what", "who"],
+      "summary": "KubeAtlas is a fictional cloud-native interactive operations card and platform engineering lab built as an npm workspaces monorepo plus a Go standard-library AI chat microservice, designed specifically to deploy cleanly onto Kubernetes and Amazon EKS in LocalStack."
+    },
+    {
+      "id": "frontend-astro",
+      "topic": "stack",
+      "title": "Astro + TypeScript Frontend & Interactive Widgets",
+      "tags": ["web", "frontend", "astro", "typescript", "terminal", "cli", "simulator", "pods", "widget"],
+      "summary": "apps/web uses Astro and strict TypeScript to render an interactive Ops Card, a client-side CLI terminal (help, status, stack, k8s, whoami, login admin), a live telemetry dashboard, an SSE AI Copilot drawer, and a 100% client-side Cluster Mesh & Pod Simulator supporting HPA autoscaling, rolling updates, and pod fault injection."
+    },
+    {
+      "id": "backend-hexagonal",
+      "topic": "stack",
+      "title": "Express + TypeScript Modular Hexagonal API",
+      "tags": ["api", "backend", "express", "hexagonal", "zod", "mongodb", "telemetry", "forensic", "database"],
+      "summary": "apps/api implements Modular Hexagonal Architecture across modules/auth, modules/telemetry, modules/dashboard, and modules/system. It validates payloads with Zod, uses a MongoDB persistence adapter with a deterministic in-memory ring-buffer fallback when MONGODB_URI is unset, and isolates 401/403/429 events into a dedicated forensic security buffer."
+    },
+    {
+      "id": "security-owasp",
+      "topic": "security",
+      "title": "OWASP Hardening & RFC 9116 Shared Security",
+      "tags": ["security", "owasp", "scrypt", "jwt", "pii", "cors", "headers", "rfc9116", "auth", "shield"],
+      "summary": "Security controls span packages/shared-security (OWASP HTTP headers, strict exact-origin CORS, RFC 9116 security.txt, constant-time shield comparison), native crypto.scrypt with crypto.timingSafeEqual password verification, volatile in-memory Bearer JWT storage (zero localStorage/sessionStorage), HMAC-SHA256 Zero-PII IP anonymization, and edge origin shielding."
+    },
+    {
+      "id": "ai-chat-go",
+      "topic": "ai",
+      "title": "Go Standard Library SSE AI Chat Service",
+      "tags": ["chat", "go", "golang", "sse", "gemini", "ai", "stream", "demo", "rate"],
+      "summary": "apps/chat-api-go uses only the Go standard library for anonymous HMAC-signed sessions, in-memory rate limiting, and Server-Sent Events (text/event-stream) streaming. It integrates with Google Gemini v1beta REST SSE when GEMINI_API_KEY is configured and switches automatically to a zero-cost deterministic demo provider when no key is present."
+    },
+    {
+      "id": "kubernetes-eks",
+      "topic": "kubernetes",
+      "title": "Kubernetes & Amazon EKS (LocalStack) Readiness",
+      "tags": ["kubernetes", "k8s", "eks", "localstack", "docker", "probe", "healthz", "readyz", "non-root", "nginx", "distroless"],
+      "summary": "Every workload ships with multi-stage non-root Dockerfiles (nginxinc/nginx-unprivileged for web, node non-root for api, distroless nonroot for chat-api-go), dedicated GET /healthz liveness and GET /readyz readiness probes, graceful SIGTERM shutdown, and zero hardcoded secrets so manifests run cleanly on LocalStack EKS."
+    },
+    {
+      "id": "edge-guard",
+      "topic": "edge",
+      "title": "Edge Worker & Origin Shielding Guard",
+      "tags": ["edge", "worker", "proxy", "cloudflare", "nginx", "rate-limit", "shield", "waf"],
+      "summary": "apps/chat-edge provides a portable Edge Worker and reverse-proxy guard enforcing exact origin allowlists, method/route restrictions, per-client rate limiting, security headers, correlation IDs (X-KubeAtlas-Ref), and spoof-proof X-KubeAtlas-Edge-Shield injection before forwarding SSE streams to chat-api-go."
+    }
+  ]
+}

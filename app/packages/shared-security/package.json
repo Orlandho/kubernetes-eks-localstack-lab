@@ -1,0 +1,20 @@
+{
+  "name": "@kubeatlas/shared-security",
+  "version": "1.0.0",
+  "description": "Shared OWASP security headers, strict CORS allowlist helpers, origin-shield primitives, and RFC 9116 security.txt contract for KubeAtlas",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "license": "MIT"
+}

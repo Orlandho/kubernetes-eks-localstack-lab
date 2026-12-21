@@ -1,0 +1,24 @@
+{
+  "name": "@kubeatlas/web",
+  "version": "1.0.0",
+  "description": "Astro + TypeScript interactive Ops Card, CLI terminal, Telemetry Dashboard, Cluster Mesh Simulator, and SSE AI Copilot for KubeAtlas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 8080",
+    "preview": "astro preview --host 127.0.0.1 --port 8080",
+    "build:lib": "tsc --project tsconfig.lib.json",
+    "typecheck": "astro check && tsc --project tsconfig.lib.json --noEmit",
+    "build": "npm run typecheck && astro build",
+    "test": "npm run build:lib && node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@kubeatlas/shared-security": "*"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "astro": "7.4.14",
+    "typescript": "6.0.3"
+  },
+  "license": "MIT"
+}

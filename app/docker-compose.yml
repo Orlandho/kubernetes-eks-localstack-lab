@@ -1,0 +1,82 @@
+# KubeAtlas Ops Card Platform — Local Docker Compose Contrast Stack
+# Use this file to compare local Docker Compose wiring directly against
+# Kubernetes Deployments, Services, ConfigMaps, Secrets, and Probes in labs/.
+
+services:
+  mongodb:
+    image: mongo:7-jammy
+    container_name: kubeatlas_mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: kubeatlas_ops
+    volumes:
+      - kubeatlas_mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: kubeatlas_api
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      TRUST_PROXY: "1"
+      CORS_ALLOWED_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+      MONGODB_URI: mongodb://mongodb:27017/kubeatlas_ops
+      # Fail-closed: export JWT_SECRET (>= 32 chars) & IP_HMAC_SALT (>= 16 chars) or define in local .env
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET with at least 32 characters}
+      IP_HMAC_SALT: ${IP_HMAC_SALT:?set IP_HMAC_SALT with at least 16 characters}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-atlas-ops}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    restart: unless-stopped
+
+  chat-api-go:
+    build:
+      context: ./apps/chat-api-go
+      dockerfile: Dockerfile
+    container_name: kubeatlas_chat_api_go
+    ports:
+      - "8081:8081"
+    environment:
+      CHAT_PORT: 8081
+      CHAT_ALLOWED_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+      # Leave GEMINI_API_KEY empty for deterministic zero-cost Demo Mode
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash-lite}
+      CHAT_SIGNING_SECRET: ${CHAT_SIGNING_SECRET:?set CHAT_SIGNING_SECRET with at least 32 characters}
+      EDGE_SHIELD_SECRET: ${EDGE_SHIELD_SECRET:-}
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        # Empty base URLs route through NGINX reverse-proxy inside the web container
+        PUBLIC_API_BASE_URL: ""
+        PUBLIC_CHAT_BASE_URL: ""
+    container_name: kubeatlas_web
+    ports:
+      - "8080:8080"
+    environment:
+      API_UPSTREAM: http://api:3000
+      CHAT_UPSTREAM: http://chat-api-go:8081
+    depends_on:
+      - api
+      - chat-api-go
+    restart: unless-stopped
+
+volumes:
+  kubeatlas_mongo_data:

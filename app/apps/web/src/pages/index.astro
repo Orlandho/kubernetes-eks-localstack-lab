@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="KubeAtlas Ops Card — Cloud-Native Engineering Console"
+  description="Interactive Kubernetes & Amazon EKS operations card, client-side CLI terminal, live telemetry dashboard, pod simulator, and Go SSE AI Copilot."
+  activeNav="home"
+>
+  <section class="card hero-card">
+    <div>
+      <span class="eyebrow">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        EKS-LOCAL READY · NON-ROOT WORKLOADS
+      </span>
+      <h1>KubeAtlas Control Plane Card</h1>
+      <p class="lead">
+        Interactive platform engineering card for <strong>Sora Navarro</strong> (Fictional Principal
+        Cloud Architect · <code>kubeatlas.example</code>). Built as a decoupled monorepo with
+        hexagonal Express API, Go stdlib SSE AI chat, edge origin shielding, and a client-side
+        Kubernetes Pod &amp; Traffic Mesh Lab.
+      </p>
+      <div class="pill-row" aria-label="Platform technology stack">
+        <span class="pill">Astro + TypeScript</span>
+        <span class="pill">Express Hexagonal + Zod</span>
+        <span class="pill">scrypt + Volatile JWT</span>
+        <span class="pill">Go Stdlib SSE + Gemini</span>
+        <span class="pill">MongoDB / Ring Buffer</span>
+        <span class="pill">NGINX Unprivileged</span>
+      </div>
+    </div>
+
+    <div class="card-subtle stack-v">
+      <div class="row-between">
+        <strong>Cluster Target Blueprint</strong>
+        <span class="badge badge-info">Amazon EKS · LocalStack</span>
+      </div>
+      <div class="mono" style="font-size: 0.82rem;">
+        <div>web &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-> :8080 (UID 101 non-root)</div>
+        <div>api &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-> :3000 (/healthz · /readyz)</div>
+        <div>chat-api-go -> :8081 (distroless · SSE)</div>
+        <div>chat-edge &nbsp;&nbsp;-> Worker / NGINX shield</div>
+      </div>
+      <div class="pill-row">
+        <a class="btn btn-primary btn-sm" href="/dashboard/">Open Telemetry Dashboard</a>
+        <a class="btn btn-sm" href="/simulator/">Launch Cluster Mesh Lab</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <article class="card stack-v">
+      <div class="row-between">
+        <div>
+          <h2>Interactive Ops CLI Terminal</h2>
+          <p class="lead" style="margin-bottom: 0;">
+            Run <code>help</code>, <code>status</code>, <code>probes</code>, <code>stack</code>,
+            <code>k8s</code>, <code>whoami</code>, or <code>login admin</code>.
+          </p>
+        </div>
+        <span class="badge badge-ok">Client Shell</span>
+      </div>
+
+      <div class="terminal-shell" aria-label="KubeAtlas interactive CLI terminal">
+        <div class="terminal-header">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot" style="background:#ef4444;"></span>
+            <span class="terminal-dot" style="background:#f59e0b;"></span>
+            <span class="terminal-dot" style="background:#10b981;"></span>
+          </div>
+          <span>atlas@eks-lab — Tab autocomplete · ↑/↓ history</span>
+        </div>
+        <div id="terminal-output" class="terminal-output" role="log" aria-live="polite"></div>
+        <form id="terminal-form" class="terminal-form" autocomplete="off">
+          <label for="terminal-input" class="terminal-prompt">atlas@eks-lab:~$</label>
+          <input
+            id="terminal-input"
+            class="terminal-input"
+            type="text"
+            placeholder="help"
+            spellcheck="false"
+            aria-label="CLI command input"
+          />
+        </form>
+      </div>
+    </article>
+
+    <article class="card stack-v">
+      <div class="row-between">
+        <div>
+          <h2>AI Ops Copilot (Go SSE)</h2>
+          <p class="lead" style="margin-bottom: 0;">
+            Consumes <code>chat-api-go</code> SSE streaming with Gemini REST or deterministic Demo
+            Mode and offline fallback.
+          </p>
+        </div>
+        <span id="chat-status-badge" class="badge badge-info">Idle</span>
+      </div>
+
+      <div id="chat-log" class="chat-log" role="log" aria-live="polite"></div>
+
+      <form id="chat-form" class="chat-form" autocomplete="off">
+        <input
+          id="chat-input"
+          class="text-input"
+          type="text"
+          maxlength="500"
+          placeholder="Ask about EKS probes, OWASP security, or stack..."
+          aria-label="Ask AI Ops Copilot"
+        />
+        <button id="chat-send-btn" class="btn btn-primary" type="submit">Send</button>
+        <button id="chat-stop-btn" class="btn btn-danger" type="button" disabled>Stop</button>
+      </form>
+    </article>
+  </section>
+
+  <section class="grid-3" style="margin-top: 1.25rem;">
+    <article class="card">
+      <h3>OWASP A01 / A07 Auth</h3>
+      <p class="lead" style="margin-bottom: 0;">
+        Native <code>crypto.scrypt</code> + <code>timingSafeEqual</code> on the API and volatile
+        closure-only Bearer JWT in the browser — zero <code>localStorage</code> persistence.
+      </p>
+    </article>
+    <article class="card">
+      <h3>Zero-PII Telemetry</h3>
+      <p class="lead" style="margin-bottom: 0;">
+        Irreversible HMAC-SHA256 IP pseudonymization with a 500-event public ring buffer physically
+        segregated from the 90-day 401/403/429 forensic security buffer.
+      </p>
+    </article>
+    <article class="card">
+      <h3>Client-Side Mesh Lab</h3>
+      <p class="lead" style="margin-bottom: 0;">
+        Simulate Kubernetes Deployments, Horizontal Pod Autoscaling, rolling updates, node drains,
+        and CrashLoopBackOff recovery directly in your browser.
+      </p>
+    </article>
+  </section>
+
+  <div
+    id="operator-login-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="operator-login-title"
+    data-open="false"
+  >
+    <div class="modal-panel">
+      <h2 id="operator-login-title">Operator Authentication</h2>
+      <p class="lead">
+        Sign in to unlock the protected forensic audit stream. JWT stays strictly in volatile RAM.
+      </p>
+      <form id="operator-login-form" autocomplete="off">
+        <div class="field-group">
+          <label for="login-username">Operator Username</label>
+          <input id="login-username" class="text-input" type="text" value="atlas-ops" required />
+        </div>
+        <div class="field-group">
+          <label for="login-password">Password</label>
+          <input id="login-password" class="text-input" type="password" required />
+        </div>
+        <p id="operator-login-error" class="mono" style="color: var(--danger); font-size: 0.82rem;"></p>
+        <div class="row-between">
+          <button id="operator-login-cancel" class="btn" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Authenticate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    import { initTerminalClient } from '../scripts/terminalClient';
+    import { initChatClient } from '../scripts/chatClient';
+    initTerminalClient();
+    initChatClient();
+  </script>
+</BaseLayout>

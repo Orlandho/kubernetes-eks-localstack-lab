@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Cluster Mesh & Pod Simulator — KubeAtlas"
+  description="100% client-side interactive Kubernetes Deployment, HPA autoscaling, rolling update, and pod fault-injection simulator."
+  activeNav="simulator"
+>
+  <section class="card stack-v" style="margin-bottom: 1.25rem;">
+    <div class="row-between">
+      <div>
+        <h1>Cluster Mesh &amp; Pod Traffic Simulator</h1>
+        <p class="lead" style="margin-bottom: 0;">
+          100% client-side TypeScript engine modeling Kubernetes Deployments, readiness probes, HPA
+          autoscaling, zero-downtime rolling updates, and AZ node drains.
+        </p>
+      </div>
+      <span id="sim-release-badge" class="badge badge-info">Image v1.4.0</span>
+    </div>
+
+    <div class="grid-4">
+      <div class="card-subtle">
+        <div class="kpi-label">Ready / Desired Pods</div>
+        <div id="sim-kpi-replicas" class="kpi-value">3 / 3</div>
+      </div>
+      <div class="card-subtle">
+        <div class="kpi-label">Avg Pod CPU</div>
+        <div id="sim-kpi-cpu" class="kpi-value">54%</div>
+      </div>
+      <div class="card-subtle">
+        <div class="kpi-label">Estimated P95 Latency</div>
+        <div id="sim-kpi-latency" class="kpi-value">24 ms</div>
+      </div>
+      <div class="card-subtle">
+        <div class="kpi-label">HTTP 5xx Error Rate</div>
+        <div id="sim-kpi-errors" class="kpi-value">0%</div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card-subtle stack-v">
+        <div class="row-between">
+          <label for="sim-replicas-range"><strong>Desired Replicas</strong></label>
+          <span id="sim-replicas-val" class="mono">3</span>
+        </div>
+        <input id="sim-replicas-range" type="range" min="1" max="12" value="3" />
+      </div>
+
+      <div class="card-subtle stack-v">
+        <div class="row-between">
+          <label for="sim-rps-range"><strong>Incoming Traffic</strong></label>
+          <span id="sim-rps-val" class="mono">180 req/s</span>
+        </div>
+        <input id="sim-rps-range" type="range" min="20" max="1200" step="20" value="180" />
+      </div>
+
+      <div class="card-subtle stack-v">
+        <div class="row-between">
+          <label for="sim-hpa-toggle">
+            <input id="sim-hpa-toggle" type="checkbox" checked />
+            <strong>Auto-HPA Target</strong>
+          </label>
+          <span id="sim-hpa-cpu-val" class="mono">70%</span>
+        </div>
+        <input id="sim-hpa-cpu" type="range" min="40" max="90" step="5" value="70" />
+      </div>
+    </div>
+
+    <div class="pill-row">
+      <button id="sim-btn-rollout" class="btn btn-primary btn-sm" type="button">
+        Rolling Update (+minor)
+      </button>
+      <button id="sim-btn-surge" class="btn btn-sm" type="button">Traffic Surge (2.2x)</button>
+      <button id="sim-btn-crash" class="btn btn-danger btn-sm" type="button">
+        Inject Pod Crash
+      </button>
+      <button id="sim-btn-drain" class="btn btn-sm" type="button">Drain eks-node-az1</button>
+      <button id="sim-btn-tick" class="btn btn-sm" type="button">Step Reconciler (+1t)</button>
+      <button id="sim-btn-reset" class="btn btn-sm" type="button">Reset Cluster</button>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <article class="card stack-v">
+      <h2>Live Pod Topology</h2>
+      <div id="sim-pod-grid" class="pod-grid"></div>
+    </article>
+
+    <article class="card stack-v">
+      <h2>Kubernetes Controller Event Stream</h2>
+      <ul id="sim-events" class="event-feed"></ul>
+    </article>
+  </section>
+
+  <script>
+    import { initSimulatorClient } from '../scripts/simulatorClient';
+    initSimulatorClient();
+  </script>
+</BaseLayout>

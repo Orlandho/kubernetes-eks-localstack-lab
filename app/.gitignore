@@ -1,0 +1,17 @@
+# Dependencies & build artifacts
+node_modules/
+**/dist/
+**/dist-lib/
+**/.astro/
+coverage/
+*.tsbuildinfo
+
+# Go build outputs
+apps/chat-api-go/bin/
+apps/chat-api-go/chat-api-go
+apps/chat-api-go/chat-api-go.exe
+
+# Local environment & secrets (never commit real credentials)
+.env
+.env.*
+!.env.example
