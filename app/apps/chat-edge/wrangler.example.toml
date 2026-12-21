@@ -1,0 +1,12 @@
+name = "kubeatlas-chat-edge"
+main = "src/worker.mjs"
+compatibility_date = "2026-10-01"
+workers_dev = false
+
+[vars]
+CHAT_ALLOWED_ORIGINS = "https://kubeatlas.example"
+CHAT_RATE_LIMIT_PER_MIN = "30"
+EDGE_UPSTREAM_CHAT_URL = "https://chat-origin.kubeatlas.example"
+
+# Configure secret outside version control via:
+# wrangler secret put EDGE_SHIELD_SECRET

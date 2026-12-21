@@ -1,0 +1,12 @@
+{
+  "name": "@kubeatlas/chat-edge",
+  "version": "1.0.0",
+  "description": "Portable Edge Worker and reverse-proxy guard for KubeAtlas AI chat (rate limit, OWASP headers, origin shielding, SSE passthrough)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check src/guard.mjs && node --check src/worker.mjs && npm test"
+  },
+  "license": "MIT"
+}
