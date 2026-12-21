@@ -1,0 +1,9 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true
+  },
+  "include": ["src/**/*.ts", "src/**/*.astro", "src/env.d.ts"],
+  "exclude": ["dist", "dist-lib", "node_modules"]
+}

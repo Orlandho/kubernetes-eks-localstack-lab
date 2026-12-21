@@ -1,0 +1,11 @@
+Contact: mailto:security@kubeatlas.example
+Expires: 2027-12-20T22:47:30Z
+Preferred-Languages: en, es
+Canonical: https://kubeatlas.example/.well-known/security.txt
+Policy: https://kubeatlas.example/security-policy
+
+# KubeAtlas Ops Card Platform — Responsible Disclosure (RFC 9116)
+# Scope: kubeatlas.example web frontend, api.kubeatlas.example REST API,
+#        chat.kubeatlas.example Go SSE chat microservice, and edge guard.
+# Safe Harbor: Good-faith vulnerability research staying within scope is
+# welcome. Do not run DoS, brute-force, or third-party quota exhaustion tests.

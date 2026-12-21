@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Telemetry & Security Dashboard — KubeAtlas"
+  description="Live Kubernetes probe status, Zero-PII telemetry ring buffer metrics, and JWT-protected 401/403/429 forensic audit log."
+  activeNav="dashboard"
+>
+  <section class="card stack-v" style="margin-bottom: 1.25rem;">
+    <div class="row-between">
+      <div>
+        <h1>Cluster Telemetry &amp; Health Dashboard</h1>
+        <p id="dash-pod-meta" class="lead" style="margin-bottom: 0;">
+          Connecting to KubeAtlas API telemetry ring buffer...
+        </p>
+      </div>
+      <div class="pill-row">
+        <button id="dash-refresh-btn" class="btn btn-sm" type="button">Refresh</button>
+        <button id="dash-login-btn" class="btn btn-primary btn-sm" type="button">
+          Operator Login
+        </button>
+        <button id="dash-logout-btn" class="btn btn-danger btn-sm" type="button" hidden>
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card-subtle">
+        <div class="kpi-label">API Liveness (/healthz)</div>
+        <div id="probe-api-healthz" class="kpi-value">Checking...</div>
+      </div>
+      <div class="card-subtle">
+        <div class="kpi-label">API Readiness (/readyz)</div>
+        <div id="probe-api-readyz" class="kpi-value">Checking...</div>
+      </div>
+      <div class="card-subtle">
+        <div class="kpi-label">Go Chat Readiness (/readyz)</div>
+        <div id="probe-chat-readyz" class="kpi-value">Checking...</div>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="card-subtle">
+        <div class="kpi-label">Total Telemetry Events</div>
+        <div id="kpi-total-events" class="kpi-value">0</div>
+      </div>
+      <div class="card-subtle">
+        <div class="kpi-label">P95 Latency</div>
+        <div id="kpi-p95-latency" class="kpi-value">0 ms</div>
+      </div>
+      <div class="card-subtle">
+        <div class="kpi-label">Forensic Alerts (401/403/429)</div>
+        <div id="kpi-forensic-count" class="kpi-value">0</div>
+      </div>
+      <div class="card-subtle">
+        <div class="kpi-label">Storage Adapter</div>
+        <div id="kpi-storage-mode" class="kpi-value">MEMORY</div>
+      </div>
+    </div>
+
+    <p id="dash-buckets" class="mono" style="margin: 0; font-size: 0.84rem; color: var(--ink-muted);">
+      2xx: 0 · 4xx: 0 · 5xx: 0
+    </p>
+  </section>
+
+  <section class="grid-2">
+    <article class="card stack-v">
+      <h2>Top Sanitized Routes (Zero-PII)</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th>Requests</th>
+          </tr>
+        </thead>
+        <tbody id="dash-routes-body">
+          <tr><td colspan="2">Loading route counts...</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="card stack-v">
+      <div class="row-between">
+        <h2>Forensic Security Buffer (90-Day Policy)</h2>
+        <span id="dash-auth-badge" class="badge badge-warn">Locked (Admin JWT)</span>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>UTC</th>
+            <th>Code</th>
+            <th>Target</th>
+            <th>Reason</th>
+            <th>HMAC Hash</th>
+          </tr>
+        </thead>
+        <tbody id="dash-forensic-body">
+          <tr><td colspan="5">Authenticate as operator to inspect isolated security events.</td></tr>
+        </tbody>
+      </table>
+    </article>
+  </section>
+
+  <div
+    id="dash-login-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="dash-login-title"
+    data-open="false"
+  >
+    <div class="modal-panel">
+      <h2 id="dash-login-title">Operator Sign-In</h2>
+      <p class="lead">Token is held only in volatile JavaScript closure memory (OWASP A07).</p>
+      <form id="dash-login-form" autocomplete="off">
+        <div class="field-group">
+          <label for="dash-username">Username</label>
+          <input id="dash-username" class="text-input" type="text" value="atlas-ops" required />
+        </div>
+        <div class="field-group">
+          <label for="dash-password">Password</label>
+          <input id="dash-password" class="text-input" type="password" required />
+        </div>
+        <p id="dash-login-error" class="mono" style="color: var(--danger); font-size: 0.82rem;"></p>
+        <div class="row-between">
+          <button id="dash-login-cancel" class="btn" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Unlock Forensic Feed</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    import { initDashboardClient } from '../scripts/dashboardClient';
+    initDashboardClient();
+  </script>
+</BaseLayout>

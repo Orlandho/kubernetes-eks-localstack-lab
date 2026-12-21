@@ -1,0 +1,78 @@
+---
+import '../styles/theme.css';
+
+interface Props {
+  title: string;
+  description: string;
+  activeNav: 'home' | 'dashboard' | 'simulator';
+}
+
+const { title, description, activeNav } = Astro.props;
+const apiBaseUrl = import.meta.env.PUBLIC_API_BASE_URL ?? '';
+const chatBaseUrl = import.meta.env.PUBLIC_CHAT_BASE_URL ?? '';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="kubeatlas-api-base" content={apiBaseUrl} />
+    <meta name="kubeatlas-chat-base" content={chatBaseUrl} />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">KA</span>
+          <span>KubeAtlas Ops Card</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a class="nav-link" href="/" aria-current={activeNav === 'home' ? 'page' : undefined}>
+            Ops Card &amp; CLI
+          </a>
+          <a
+            class="nav-link"
+            href="/dashboard/"
+            aria-current={activeNav === 'dashboard' ? 'page' : undefined}
+          >
+            Telemetry Dashboard
+          </a>
+          <a
+            class="nav-link"
+            href="/simulator/"
+            aria-current={activeNav === 'simulator' ? 'page' : undefined}
+          >
+            Cluster Mesh Lab
+          </a>
+          <button
+            id="theme-toggle-btn"
+            class="btn btn-sm"
+            type="button"
+            aria-label="Toggle color theme"
+          >
+            Theme
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <span>KubeAtlas Cloud Labs · Fictional Cloud-Native Platform Engineering Showcase</span>
+      <span class="mono">
+        <a href="/.well-known/security.txt">RFC 9116 security.txt</a> · Non-Root EKS Workloads
+      </span>
+    </footer>
+
+    <script>
+      import { initThemeControl } from '../scripts/runtimeConfig';
+      initThemeControl();
+    </script>
+  </body>
+</html>
