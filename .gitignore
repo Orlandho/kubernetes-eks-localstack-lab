@@ -1,0 +1,36 @@
+# Secrets & environment files (Zero Trust: never commit credentials)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*secret*.yaml
+*secret*.yml
+!*secret*.example.yaml
+!*secret*.example.yml
+
+# Kubernetes local credentials & kubeconfig
+*kubeconfig*
+*.kubeconfig
+.kube/
+
+# LocalStack & cloud state
+.localstack/
+.aws/
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Local tooling & dependencies
+.venv/
+__pycache__/
+node_modules/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

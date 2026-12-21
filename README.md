@@ -1,0 +1,27 @@
+# Kubernetes & Amazon EKS Lab (LocalStack)
+
+Repositorio de práctica, arquitectura y portafolio técnico para aprender y demostrar despliegue, redes, seguridad, persistencia y automatización en **Kubernetes** utilizando **Amazon EKS emulado localmente con LocalStack** (sin infraestructura paga en producción).
+
+## Entorno base
+
+- **Sistema operativo:** Windows 11 + Docker Desktop
+- **Cliente Kubernetes:** `kubectl` v1.36.1 (con Kustomize v5.8.1 integrado)
+- **Emulador AWS local:** LocalStack (`lstk` v1.5.0)
+- **Cliente AWS local:** AWS CLI v2.44.5 (apuntando únicamente al emulador local)
+
+## Ruta de laboratorios
+
+| Fase | Carpeta | Enfoque técnico | Estado |
+| :--- | :--- | :--- | :--- |
+| 01 | `labs/01-cluster-eks-localstack/` | Arranque de LocalStack, creación de clúster EKS local y conexión de `kubectl` | Pendiente |
+| 02 | `labs/02-workloads-deployments/` | Migración de Docker Compose a Pods, Deployments, probes y rolling updates | Planificado |
+| 03 | `labs/03-networking-ingress-rbac/` | Services (`ClusterIP`/`NodePort`), Ingress, CoreDNS, NetworkPolicies y RBAC | Planificado |
+| 04 | `labs/04-stateful-storage-migrations/` | ConfigMaps, Secrets (plantillas), PVC/PV, StatefulSets y Jobs de migración | Planificado |
+| 05 | `labs/05-kustomize-ci/` | Overlays por entorno (`dev`/`prod`) con Kustomize y validación automática en CI | Planificado |
+
+## Buenas prácticas de Git y Seguridad
+
+- **Rama `main` estable:** solo contiene documentación y manifiestos verificados.
+- **Ramas por laboratorio y experimentos:** cada laboratorio se trabaja en ramas dedicadas (`lab/01-...`, `feat/...`, `exp/...`) para aislar experimentos y resolver conflictos de forma controlada. Consulta [`docs/git-workflow.md`](docs/git-workflow.md).
+- **Conventional Commits:** `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`.
+- **Higiene de secretos:** ningún archivo `.env`, `kubeconfig`, token ni credencial real se sube al repositorio (protegido por `.gitignore`).
