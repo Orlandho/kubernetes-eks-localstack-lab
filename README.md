@@ -13,8 +13,8 @@ Repositorio de práctica, arquitectura y portafolio técnico para aprender y dem
 
 | Fase | Carpeta | Enfoque técnico | Estado |
 | :--- | :--- | :--- | :--- |
-| 01 | `labs/01-cluster-eks-localstack/` | Arranque de LocalStack, creación de clúster EKS local y conexión de `kubectl` | Completado (`lab/01-eks-bootstrap`) |
-| 02 | `labs/02-workloads-deployments/` | Migración de Docker Compose a Pods, Deployments, probes y rolling updates | Planificado |
+| 01 | `labs/01-cluster-eks-localstack/` | Arranque de LocalStack, creación de clúster EKS local y conexión de `kubectl` | Completado (PR #1) |
+| 02 | `labs/02-workloads-deployments/` | Migración de Docker Compose a Pods, Deployments, probes y rolling updates | Completado (`lab/02-workloads-deployments`) |
 | 03 | `labs/03-networking-ingress-rbac/` | Services (`ClusterIP`/`NodePort`), Ingress, CoreDNS, NetworkPolicies y RBAC | Planificado |
 | 04 | `labs/04-stateful-storage-migrations/` | ConfigMaps, Secrets (plantillas), PVC/PV, StatefulSets y Jobs de migración | Planificado |
 | 05 | `labs/05-kustomize-ci/` | Overlays por entorno (`dev`/`prod`) con Kustomize y validación automática en CI | Planificado |
