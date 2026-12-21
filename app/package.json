@@ -1,0 +1,29 @@
+{
+  "name": "kubeatlas-platform",
+  "version": "1.0.0",
+  "description": "KubeAtlas Ops Card Platform — Cloud-native monorepo ready for Kubernetes & Amazon EKS (LocalStack)",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:security": "npm --workspace=@kubeatlas/shared-security run build",
+    "build:api": "npm run build:security && npm --workspace=@kubeatlas/api run build",
+    "build:web": "npm run build:security && npm run sync:security && npm --workspace=@kubeatlas/web run build",
+    "build": "npm run build:security && npm run sync:security && npm --workspace=@kubeatlas/api run build && npm --workspace=@kubeatlas/web run build",
+    "typecheck": "npm run build:security && npm --workspace=@kubeatlas/api run typecheck && npm --workspace=@kubeatlas/web run typecheck",
+    "sync:security": "node scripts/sync-security.mjs",
+    "test:security": "npm --workspace=@kubeatlas/shared-security run test",
+    "test:api": "npm run build:security && npm --workspace=@kubeatlas/api run test",
+    "test:web": "npm run build:security && npm run sync:security && npm --workspace=@kubeatlas/web run test",
+    "test:chat-edge": "npm --workspace=@kubeatlas/chat-edge run check",
+    "test": "npm run test:security && npm run test:api && npm run test:web && npm run test:chat-edge",
+    "dev:api": "npm --workspace=@kubeatlas/api run dev",
+    "dev:web": "npm --workspace=@kubeatlas/web run dev"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  },
+  "license": "MIT"
+}
