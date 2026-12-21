@@ -1,0 +1,66 @@
+# Zero-Trust microsegmentation inside namespace kubeatlas
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: kubeatlas
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-web-ingress
+  namespace: kubeatlas
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: kubeatlas-web
+  policyTypes:
+    - Ingress
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-api-from-web
+  namespace: kubeatlas
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: kubeatlas-api
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: kubeatlas-web
+      ports:
+        - protocol: TCP
+          port: 3000
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-chat-from-web
+  namespace: kubeatlas
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: kubeatlas-chat-api-go
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: kubeatlas-web
+      ports:
+        - protocol: TCP
+          port: 8081
