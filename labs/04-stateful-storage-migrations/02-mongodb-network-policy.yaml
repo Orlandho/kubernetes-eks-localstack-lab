@@ -1,0 +1,21 @@
+# Microsegmentación Zero-Trust: solo kubeatlas-api puede conectar a MongoDB :27017.
+# kubeatlas-web y kubeatlas-chat-api-go quedan bloqueados por default-deny-ingress.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-mongodb-from-api
+  namespace: kubeatlas
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: kubeatlas-mongodb
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: kubeatlas-api
+      ports:
+        - protocol: TCP
+          port: 27017
