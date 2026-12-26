@@ -1,0 +1,24 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: kubeatlas-dev
+
+resources:
+  - ../../base
+  - namespace.yaml
+
+labels:
+  - includeSelectors: false
+    pairs:
+      environment: dev
+
+replicas:
+  - name: kubeatlas-api
+    count: 1
+  - name: kubeatlas-chat-api-go
+    count: 1
+  - name: kubeatlas-web
+    count: 1
+
+patches:
+  - path: patch-config.yaml

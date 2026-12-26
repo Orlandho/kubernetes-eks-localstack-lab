@@ -48,7 +48,7 @@ Consulta la explicación detallada de capas, diferencias entre Docker Compose y 
 | **App** | [`app/`](app/README.md) | **KubeAtlas Ops Card Platform** (Astro + TS, Express hexagonal, Go stdlib SSE + Gemini/Demo, 26 pruebas PASS) | Completado | [#3](https://github.com/Orlandho/kubernetes-eks-localstack-lab/pull/3) |
 | **03** | [`labs/03-kubeatlas-eks-deploy/`](labs/03-kubeatlas-eks-deploy/README.md) | Despliegue multi-servicio de KubeAtlas (6 Pods), `ConfigMap`, `Secret` en runtime, Downward API y 4 `NetworkPolicies` | Completado | [#4](https://github.com/Orlandho/kubernetes-eks-localstack-lab/pull/4) |
 | **04** | [`labs/04-stateful-storage-migrations/`](labs/04-stateful-storage-migrations/README.md) | MongoDB 7 en `StatefulSet` + Headless Service + `PVC` (`1Gi`), `InitContainer`, `NetworkPolicy` y prueba de caos ([ADR-001](docs/adr/ADR-001-lab04-mongodb-persistence.md)) | Completado | [#5](https://github.com/Orlandho/kubernetes-eks-localstack-lab/pull/5) |
-| **05** | `labs/05-kustomize-ci/` | Overlays `dev`/`prod` con Kustomize, autoscaling `HPA` (`metrics-server`) y validación en GitHub Actions CI | Planificado | — |
+| **05** | [`labs/05-kustomize-ci/`](labs/05-kustomize-ci/README.md) | Overlays `dev`/`prod` con Kustomize, autoscaling `HPA` (`metrics-server`) y CI en GitHub Actions ([ADR-002](docs/adr/ADR-002-lab05-kustomize-hpa-ci.md)) | Completado | [#7](https://github.com/Orlandho/kubernetes-eks-localstack-lab/pull/7) |
 
 ---
 
@@ -71,6 +71,8 @@ Monorepo original con identidad 100% ficticia (`kubeatlas.example`), diseñado p
 - **Arquitectura del clúster y conceptos clave:** [`docs/architecture.md`](docs/architecture.md)
 - **Índice de Architecture Decision Records (ADRs):** [`docs/adr/README.md`](docs/adr/README.md)
   - [`ADR-001`](docs/adr/ADR-001-lab04-mongodb-persistence.md) — Estrategia de persistencia para MongoDB en KubeAtlas (`StatefulSet`, recursos nativos, `PVC 1Gi` y `InitContainer`)
+  - [`ADR-002`](docs/adr/ADR-002-lab05-kustomize-hpa-ci.md) — Entornos con Kustomize (`dev`/`prod`), autoescalado `HPA` solo en servicios *stateless* y CI en GitHub Actions
+- **Pipeline de Integración Continua:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) + [`scripts/ci/check-k8s-hardening.mjs`](scripts/ci/check-k8s-hardening.mjs)
 - **Flujo de ramas, commits y seguridad en Git:** [`docs/git-workflow.md`](docs/git-workflow.md)
 - **Guía de la aplicación y contraste con Docker Compose:** [`app/README.md`](app/README.md) y [`app/docker-compose.yml`](app/docker-compose.yml)
 

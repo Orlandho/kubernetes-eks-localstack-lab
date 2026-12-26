@@ -1,0 +1,113 @@
+name: CI · KubeAtlas & Kubernetes Validation
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app-node-tests:
+    name: App · Node & TypeScript (typecheck, build, test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck workspaces
+        run: npm run typecheck
+
+      - name: Build workspaces
+        run: npm run build
+
+      - name: Run unit and contract tests
+        run: npm test
+
+  app-go-tests:
+    name: App · Go AI Chat (vet & race tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app/apps/chat-api-go
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: app/apps/chat-api-go/go.mod
+          cache-dependency-path: app/apps/chat-api-go/go.mod
+
+      - name: Run go vet
+        run: go vet ./...
+
+      - name: Run unit tests with race detector
+        run: go test -race -v -count=1 ./...
+
+  k8s-validate-and-security:
+    name: Kubernetes · Kustomize, Schema (kubeconform) & Hardening
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install kubectl & kubeconform
+        run: |
+          KUBECTL_VERSION="v1.32.2"
+          curl -fsSL "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl" -o /tmp/kubectl
+          chmod +x /tmp/kubectl
+          sudo mv /tmp/kubectl /usr/local/bin/kubectl
+
+          KUBECONFORM_VERSION="v0.6.7"
+          curl -fsSL "https://github.com/yannh/kubeconform/releases/download/${KUBECONFORM_VERSION}/kubeconform-linux-amd64.tar.gz" -o /tmp/kubeconform.tar.gz
+          tar -xzf /tmp/kubeconform.tar.gz -C /tmp kubeconform
+          chmod +x /tmp/kubeconform
+          sudo mv /tmp/kubeconform /usr/local/bin/kubeconform
+
+          kubectl version --client
+          kubeconform -v
+
+      - name: Validate static lab manifests (Labs 02-04)
+        run: |
+          kubeconform -strict -summary \
+            -ignore-filename-pattern '.*templates.*' \
+            -ignore-filename-pattern '.*kustomization\.yaml$' \
+            labs/02-workloads-deployments \
+            labs/03-kubeatlas-eks-deploy \
+            labs/04-stateful-storage-migrations
+
+      - name: Render and validate Kustomize overlays (dev & prod)
+        run: |
+          kubectl kustomize labs/05-kustomize-ci/overlays/dev | kubeconform -strict -summary
+          kubectl kustomize labs/05-kustomize-ci/overlays/prod | kubeconform -strict -summary
+
+      - name: Run Kubernetes Zero-Trust hardening checks
+        run: node scripts/ci/check-k8s-hardening.mjs

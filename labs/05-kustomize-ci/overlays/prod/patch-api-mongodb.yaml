@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubeatlas-api
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: wait-for-mongodb
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - |
+              until nc -z kubeatlas-mongodb-0.kubeatlas-mongodb.kubeatlas-prod.svc.cluster.local 27017; do
+                echo "Waiting for MongoDB StatefulSet in kubeatlas-prod on 27017..."
+                sleep 2
+              done
+              echo "MongoDB port 27017 is reachable."
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 50m
+              memory: 32Mi
+      containers:
+        - name: api
+          env:
+            - name: MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: kubeatlas-mongodb-secrets
+                  key: MONGODB_URI
