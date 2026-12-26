@@ -69,6 +69,7 @@ Monorepo original con identidad 100% ficticia (`kubeatlas.example`), diseñado p
 ## Documentación técnica y ADRs
 
 - **Arquitectura del clúster y conceptos clave:** [`docs/architecture.md`](docs/architecture.md)
+- **Cuaderno de 10/10 capacidades probadas en vivo (Self-healing, Rollback, Probes, ResourceQuota, Job/CronJob, RBAC, HPA):** [`docs/kubernetes-capabilities-checklist.md`](docs/kubernetes-capabilities-checklist.md)
 - **Índice de Architecture Decision Records (ADRs):** [`docs/adr/README.md`](docs/adr/README.md)
   - [`ADR-001`](docs/adr/ADR-001-lab04-mongodb-persistence.md) — Estrategia de persistencia para MongoDB en KubeAtlas (`StatefulSet`, recursos nativos, `PVC 1Gi` y `InitContainer`)
   - [`ADR-002`](docs/adr/ADR-002-lab05-kustomize-hpa-ci.md) — Entornos con Kustomize (`dev`/`prod`), autoescalado `HPA` solo en servicios *stateless* y CI en GitHub Actions
