@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kubeatlas-prod
+  labels:
+    app.kubernetes.io/part-of: kubeatlas-platform
+    environment: prod

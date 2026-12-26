@@ -7,6 +7,7 @@ Este directorio registra las decisiones arquitectónicas relevantes tomadas a lo
 | ID | Título | Estado | Laboratorio |
 | :--- | :--- | :--- | :--- |
 | [ADR-001](ADR-001-lab04-mongodb-persistence.md) | Estrategia de persistencia para MongoDB en KubeAtlas (`StatefulSet`, recursos nativos, `PVC 1Gi` e `InitContainer`) | Aceptado | Lab 04 |
+| [ADR-002](ADR-002-lab05-kustomize-hpa-ci.md) | Entornos con Kustomize (`dev`/`prod`), autoescalado `HPA` solo en servicios *stateless* y CI en GitHub Actions | Aceptado | Lab 05 |
 
 ## Estructura mínima para nuevos ADRs
 
